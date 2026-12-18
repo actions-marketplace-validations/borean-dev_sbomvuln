@@ -1,0 +1,34 @@
+name: SBOMVuln NTIA & VEX Compliance Gate
+description: "Audit CycloneDX and SPDX SBOMs in CI for NTIA and EU CRA compliance, PURL validity, and VEX triage."
+branding: { icon: package, color: blue }
+inputs:
+  sbom:
+    description: SBOM JSON file relative to the workspace
+    required: true
+  vex:
+    description: Optional OpenVEX JSON path
+    required: false
+  format:
+    description: Output format
+    default: github
+  fail-on:
+    description: Minimum blocking severity or none
+    default: high
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+    - shell: bash
+      env:
+        SBOM: ${{ inputs.sbom }}
+        VEX: ${{ inputs.vex }}
+        FORMAT: ${{ inputs.format }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        if [[ "$SBOM" != /* ]]; then SBOM="$GITHUB_WORKSPACE/$SBOM"; fi
+        args=(--format="$FORMAT" --fail-on="$FAIL_ON")
+        if [[ -n "$VEX" ]]; then
+          if [[ "$VEX" != /* ]]; then VEX="$GITHUB_WORKSPACE/$VEX"; fi
+          args+=(--vex="$VEX")
+        fi
+        (cd "$GITHUB_ACTION_PATH" && bun --no-env-file "$GITHUB_ACTION_PATH/src/cli.ts" check "${args[@]}" -- "$SBOM")

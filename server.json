@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.borean-dev/sbomvuln",
+  "title": "SBOMVuln",
+  "description": "Audit CycloneDX and SPDX SBOMs in CI for NTIA and EU CRA compliance, PURL validity, and VEX triage.",
+  "websiteUrl": "https://sbomvuln.borean.dev",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/borean-dev/sbomvuln",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/borean-dev/sbomvuln/releases/download/v1.0.0/sbomvuln-1.0.0.mcpb",
+      "fileSha256": "6df77b6d584098da5f14fe3304e7db11801d686d35cb469ce304ebccbeb55f8f",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

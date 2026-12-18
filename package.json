@@ -1,0 +1,18 @@
+{
+  "name": "sbomvuln",
+  "version": "1.0.0",
+  "description": "Audit CycloneDX and SPDX SBOMs in CI for NTIA and EU CRA compliance, PURL validity, and VEX triage.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://sbomvuln.borean.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/borean-dev/sbomvuln.git"
+  },
+  "bin": {
+    "sbomvuln": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test"
+  }
+}
